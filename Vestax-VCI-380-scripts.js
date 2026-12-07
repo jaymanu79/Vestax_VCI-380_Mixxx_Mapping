@@ -91,6 +91,11 @@ VestaxVCI380.init = function(_id, _debugging) {
     VestaxVCI380.connections.push(engine.makeConnection("[Channel2]", "keylock", VestaxVCI380.refreshLEDs));
     VestaxVCI380.connections.push(engine.makeConnection("[Channel1]", "rate", VestaxVCI380.onRateChange));
     VestaxVCI380.connections.push(engine.makeConnection("[Channel2]", "rate", VestaxVCI380.onRateChange));
+    for (let deck = 1; deck <= 2; deck++) {
+        for (const key of ["beat_active", "sync_enabled"]) {
+            VestaxVCI380.connections.push(engine.makeConnection(`[Channel${deck}]`, key, VestaxVCI380.updateSyncLED));
+        }
+    }
     VestaxVCI380.connections.push(engine.makeConnection("[Channel1]", "slip_enabled", VestaxVCI380.refreshLEDs));
     VestaxVCI380.connections.push(engine.makeConnection("[Channel2]", "slip_enabled", VestaxVCI380.refreshLEDs));
 
@@ -274,6 +279,42 @@ VestaxVCI380.shutdown = function(_id) {
     // turning off all LEDs
     VestaxVCI380.setPadColorAll(VestaxVCI380.padColor.OFF);
     VestaxVCI380.setAllLEDs(false);
+};
+
+////
+// SYNC
+////
+// Tap: beat sync once. Hold (longer than SYNC_HOLD_MS): sync lock.
+// Press when locked: sync off. Same behaviour as the SyncButton of the
+// Mixxx components library.
+VestaxVCI380.SYNC_HOLD_MS = 275;
+VestaxVCI380.syncTimer = [0, 0];
+
+VestaxVCI380.onSync = function(_channel, _control, value, status, group) {
+    const index = VestaxVCI380.getDeckFromGroup(group) - 1;
+    if ((status & 0xF0) === 0x90 && value > 0) {
+        if (engine.getValue(group, "sync_enabled") > 0) {
+            engine.setValue(group, "sync_enabled", 0);
+            return;
+        }
+        engine.setValue(group, "beatsync", 1);
+        VestaxVCI380.syncTimer[index] = engine.beginTimer(VestaxVCI380.SYNC_HOLD_MS, function() {
+            VestaxVCI380.syncTimer[index] = 0;
+            engine.setValue(group, "sync_enabled", 1);
+        }, true);
+        return;
+    }
+    if (VestaxVCI380.syncTimer[index] !== 0) {
+        engine.stopTimer(VestaxVCI380.syncTimer[index]);
+        VestaxVCI380.syncTimer[index] = 0;
+    }
+};
+
+// SYNC LED: on when sync lock is enabled, else blinks on each beat
+VestaxVCI380.updateSyncLED = function(_value, group, _control) {
+    const deck = VestaxVCI380.getDeckFromGroup(group);
+    const on = engine.getValue(group, "sync_enabled") > 0 || engine.getValue(group, "beat_active") > 0;
+    midi.sendShortMsg(0x96 + deck, VestaxVCI380.LED.SYNC, on ? 0x48 : 0x00);
 };
 
 VestaxVCI380.getDeckFromGroup = function(group) {

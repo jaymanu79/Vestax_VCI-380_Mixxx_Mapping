@@ -171,7 +171,7 @@ Key                                                Function
 :hwlabel:`SHIFT` + :hwlabel:`> / ||`               soft start / brake
 :hwlabel:`CUE`                                     go to cue point
 :hwlabel:`SHIFT` + :hwlabel:`CUE`                  set the cue point
-:hwlabel:`SYNC`                                    blinks on each beat. Press to activate auto-sync.
+:hwlabel:`SYNC`                                    tap: sync once. Hold: sync lock (the LED stays on). Press again to disable sync lock. The LED blinks on each beat when sync lock is off.
 :hwlabel:`SHIFT` + :hwlabel:`SYNC`                 adjust beatgrid position
 :hwlabel:`VINYL`                                   toggle slip mode
 ================================================== =======================================================

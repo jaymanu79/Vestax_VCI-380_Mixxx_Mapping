@@ -617,12 +617,22 @@
       </control>
       <control>
         <group>[Channel1]</group>
-        <key>beatsync</key>
-        <description>Left SYNC button: beat sync</description>
+        <key>VestaxVCI380.onSync</key>
+        <description>Left SYNC button: tap = beat sync, hold = sync lock, press when locked = sync off</description>
         <status>0x97</status>
         <midino>0x13</midino>
         <options>
-          <button/>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>VestaxVCI380.onSync</key>
+        <description>Left SYNC button release</description>
+        <status>0x87</status>
+        <midino>0x13</midino>
+        <options>
+          <script-binding/>
         </options>
       </control>
       <control>
@@ -637,12 +647,22 @@
       </control>
       <control>
         <group>[Channel2]</group>
-        <key>beatsync</key>
-        <description>Right SYNC button: beat sync</description>
+        <key>VestaxVCI380.onSync</key>
+        <description>Right SYNC button: tap = beat sync, hold = sync lock, press when locked = sync off</description>
         <status>0x98</status>
         <midino>0x13</midino>
         <options>
-          <button/>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>VestaxVCI380.onSync</key>
+        <description>Right SYNC button release</description>
+        <status>0x88</status>
+        <midino>0x13</midino>
+        <options>
+          <script-binding/>
         </options>
       </control>
       <control>
@@ -1400,22 +1420,6 @@
         <key>play_indicator</key>
         <status>0x97</status>
         <midino>0x17</midino>
-        <minimum>0.5</minimum>
-      </output>
-      <output>
-        <group>[Channel2]</group>
-        <key>beat_active</key>
-        <status>0x98</status>
-        <midino>0x13</midino>
-        <on>0x48</on>
-        <minimum>0.5</minimum>
-      </output>
-      <output>
-        <group>[Channel1]</group>
-        <key>beat_active</key>
-        <status>0x97</status>
-        <midino>0x13</midino>
-        <on>0x48</on>
         <minimum>0.5</minimum>
       </output>
     </outputs>
